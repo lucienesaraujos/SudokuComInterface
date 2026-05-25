@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import static br.com.dio.service.EventEnum.CLEAR_SPACE;
+import static java.util.stream.Collectors.toList;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
 import static javax.swing.JOptionPane.showConfirmDialog;
@@ -75,7 +76,7 @@ public class MainScreen {
     }
 
     private JPanel generateSection(final List<Space> spaces){
-        List<NumberText> fields = new ArrayList<>(spaces.stream().map(NumberText::new).toList());
+        List<NumberText> fields = new ArrayList<>(spaces.stream().map(NumberText::new).collect(toList()));
         fields.forEach(t -> notifierService.subscribe(CLEAR_SPACE, t));
         return new SudokuSector(fields);
     }
@@ -101,7 +102,7 @@ public class MainScreen {
             var gameStatus = boardService.getStatus();
             var message = switch (gameStatus){
                 case NON_STARTED -> "O jogo não foi iniciado";
-                case INCOMPLETE -> "O jogo está imcompleto";
+                case INCOMPLETE -> "O jogo está incompleto";
                 case COMPLETE -> "O jogo está completo";
             };
             message += hasErrors ? " e contém erros" : " e não contém erros";

@@ -2,16 +2,14 @@ package br.com.dio.ui.custom.input;
 
 import br.com.dio.model.Space;
 import br.com.dio.service.EventEnum;
+import static br.com.dio.service.EventEnum.CLEAR_SPACE;
 import br.com.dio.service.EventListener;
-
+import java.awt.Dimension;
+import java.awt.Font;
+import static java.awt.Font.PLAIN;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import java.awt.Dimension;
-import java.awt.Font;
-
-import static br.com.dio.service.EventEnum.CLEAR_SPACE;
-import static java.awt.Font.PLAIN;
 
 public class NumberText extends JTextField implements EventListener {
 
